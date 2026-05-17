@@ -53,7 +53,7 @@ const cardVariants = {
 
 export default function LogicInfographic() {
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-white relative overflow-hidden">
       {/* Background texture */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -67,7 +67,7 @@ export default function LogicInfographic() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-20 max-w-3xl"
+          className="mb-12 md:mb-20 max-w-3xl"
         >
           <p
             className="text-xs font-bold uppercase tracking-[0.22em] mb-4"
@@ -75,11 +75,11 @@ export default function LogicInfographic() {
           >
             ✦ THE LOGIC
           </p>
-          <h2 className="text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 mb-6 leading-tight">
+          <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight text-neutral-900 mb-6 leading-tight">
             The Psychological{' '}
             <span className="shimmer-gold">Architecture.</span>
           </h2>
-          <p className="text-xl text-gray-500 leading-relaxed">
+          <p className="text-base md:text-xl text-gray-500 leading-relaxed">
             We’re the end-to-end creative squad fanatically driven to engineer visual ecosystems for ambitious startups. This is the exact blueprint we use to turn your business into an undeniable audience magnet.
           </p>
         </motion.div>

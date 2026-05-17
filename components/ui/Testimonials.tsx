@@ -58,7 +58,7 @@ export default function Testimonials() {
 
   return (
     <section
-      className="py-32 relative overflow-hidden"
+      className="py-10 md:py-32 relative overflow-hidden"
       style={{ background: 'linear-gradient(180deg,#0a0806 0%,#111008 100%)' }}
     >
       {/* Ambient gold glow */}
@@ -74,12 +74,12 @@ export default function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-8 md:mb-16"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.22em] mb-4" style={{ color: GOLD }}>
+          <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.22em] mb-3 md:mb-4" style={{ color: GOLD }}>
             Reassurance
           </p>
-          <h2 className="text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          <h2 className="text-3xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
             Clients Don't Just Leave.
             <br />
             <span className="shimmer-gold">They Send Their Friends.</span>
@@ -87,23 +87,23 @@ export default function Testimonials() {
         </motion.div>
 
         {/* Drag carousel */}
-        <motion.div
-          ref={dragRef}
-          drag="x"
-          dragConstraints={{ right: 0, left: -(TESTIMONIALS.length * 390 - 1100) }}
-          dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
-          whileDrag={{ cursor: 'grabbing' }}
-          className="flex gap-5 cursor-grab select-none"
-          style={{ width: 'max-content' }}
-        >
-          {TESTIMONIALS.map((t, i) => (
+        <div ref={dragRef} className="w-full">
+          <motion.div
+            drag="x"
+            dragConstraints={dragRef}
+            dragTransition={{ bounceStiffness: 300, bounceDamping: 30 }}
+            whileDrag={{ cursor: 'grabbing' }}
+            className="flex gap-5 cursor-grab select-none"
+            style={{ width: 'max-content' }}
+          >
+            {TESTIMONIALS.map((t, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 40, scale: 0.94 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="w-[340px] md:w-[380px] shrink-0 rounded-3xl p-8 flex flex-col gap-6 relative overflow-hidden"
+              className="w-[280px] md:w-[380px] shrink-0 rounded-3xl p-6 md:p-8 flex flex-col gap-4 md:gap-6 relative overflow-hidden"
               style={{
                 background: t.dark
                   ? 'linear-gradient(140deg,#1c1a14,#0f0d0a)'
@@ -129,22 +129,22 @@ export default function Testimonials() {
               </div>
 
               {/* Review */}
-              <p className="text-sm leading-relaxed flex-1 relative z-10"
+              <p className="text-xs md:text-sm leading-relaxed flex-1 relative z-10"
                 style={{ color: 'rgba(255,255,255,0.72)' }}>
                 "{t.review}"
               </p>
 
               {/* Author */}
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3 md:gap-4 mt-2">
                 <div
-                  className="w-11 h-11 rounded-full flex items-center justify-center text-black text-xs font-extrabold shrink-0"
+                  className="w-9 h-9 md:w-11 md:h-11 rounded-full flex items-center justify-center text-black text-[10px] md:text-xs font-extrabold shrink-0"
                   style={{ background: 'linear-gradient(135deg,#D4AF37,#9A7D1C)' }}
                 >
                   {t.initials}
                 </div>
                 <div>
-                  <p className="font-bold text-sm text-white">{t.name}</p>
-                  <p className="text-xs" style={{ color: 'rgba(212,175,55,0.6)' }}>{t.role}</p>
+                  <p className="font-bold text-xs md:text-sm text-white">{t.name}</p>
+                  <p className="text-[10px] md:text-xs" style={{ color: 'rgba(212,175,55,0.6)' }}>{t.role}</p>
                 </div>
               </div>
 
@@ -156,6 +156,7 @@ export default function Testimonials() {
             </motion.div>
           ))}
         </motion.div>
+        </div>
 
         {/* Drag hint */}
         <motion.p

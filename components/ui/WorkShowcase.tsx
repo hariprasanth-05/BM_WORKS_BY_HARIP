@@ -48,14 +48,14 @@ const PROJECTS = [
 
 export default function WorkShowcase() {
   return (
-    <section className="py-32 bg-[#0a0806] relative overflow-hidden">
+    <section className="h-[100svh] md:h-auto py-6 md:py-32 bg-[#0a0806] relative overflow-hidden flex md:block flex-col justify-center snap-center md:snap-align-none">
       {/* Dynamic Background Accents */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-yellow-500/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-yellow-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         {/* Header with Luxury Polish */}
-        <div className="max-w-3xl mb-20">
+        <div className="max-w-3xl mb-6 md:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -71,7 +71,7 @@ export default function WorkShowcase() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-5xl md:text-7xl font-black tracking-tighter text-white leading-[0.95] mb-8"
+            className="text-3xl md:text-7xl font-black tracking-tighter text-white leading-[0.95] mb-4 md:mb-8"
           >
             Basic For All <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-yellow-200 to-yellow-600">Businesses.</span>
@@ -82,14 +82,14 @@ export default function WorkShowcase() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-white/40 text-lg md:text-xl font-medium max-w-xl leading-relaxed"
+            className="text-white/40 text-sm md:text-xl font-medium max-w-xl leading-relaxed"
           >
             The foundational ecosystems every brand needs to survive and dominate in the digital era.
           </motion.p>
         </div>
 
         {/* Bento-style Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[320px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6 auto-rows-[130px] md:auto-rows-[320px]">
           {PROJECTS.map((project, i) => (
             <motion.div
               key={i}
@@ -97,7 +97,7 @@ export default function WorkShowcase() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className={`group relative rounded-[2.5rem] overflow-hidden border border-white/5 bg-white/5 ${project.className}`}
+              className={`group relative rounded-3xl md:rounded-[2.5rem] overflow-hidden border border-white/5 bg-white/5 ${project.className} ${i >= 3 ? 'hidden md:block' : ''}`}
             >
               {/* Image with Enhanced Parallax-like Zoom & Blur */}
               <div className="absolute inset-0 z-0">
@@ -112,9 +112,9 @@ export default function WorkShowcase() {
               </div>
 
               {/* Bottom Content with Glassmorphism */}
-              <div className="absolute bottom-0 left-0 w-full p-8 z-20">
+              <div className="absolute bottom-0 left-0 w-full p-4 md:p-8 z-20">
                 <div className="relative group/content">
-                  <motion.div className="mb-4 flex flex-wrap gap-2 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                  <motion.div className="mb-4 hidden md:flex flex-wrap gap-2 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
                     {project.tags.map((tag, ti) => (
                       <span key={ti} className="text-[9px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 backdrop-blur-md">
                         {tag}
@@ -123,12 +123,12 @@ export default function WorkShowcase() {
                   </motion.div>
                   
                   <div className="space-y-1 transform transition-transform duration-500 group-hover:-translate-y-2">
-                    <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight leading-none">
+                    <h3 className="text-xl md:text-3xl font-black text-white tracking-tight leading-none">
                       {project.title}
                     </h3>
                     <div className="flex items-center gap-2">
                       <Sparkles size={12} className="text-yellow-500/50" />
-                      <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/30">
+                      <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.3em] text-white/30">
                         {project.subtitle}
                       </p>
                     </div>
@@ -148,11 +148,12 @@ export default function WorkShowcase() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5 }}
-          className="mt-20 text-center"
+          className="mt-6 md:mt-20 text-center"
         >
-          <button className="group relative px-12 py-5 rounded-2xl bg-white/5 border border-white/10 text-white font-bold text-sm overflow-hidden transition-all hover:border-yellow-500/50">
+          <button suppressHydrationWarning className="group relative px-8 py-3 md:px-12 md:py-5 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 text-white font-bold text-xs md:text-sm overflow-hidden transition-all hover:border-yellow-500/50">
             <span className="relative z-10 flex items-center gap-3">
-              Explore All Service Ecosystems
+              <span className="md:hidden">Explore All Services</span>
+              <span className="hidden md:inline">Explore All Service Ecosystems</span>
               <ArrowUpRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
             </span>
             <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/0 via-yellow-500/5 to-yellow-500/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />

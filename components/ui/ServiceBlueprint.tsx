@@ -40,14 +40,14 @@ const SERVICES = [
 
 export default function ServiceBlueprint() {
   return (
-    <section className="py-24 bg-white relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-white relative overflow-hidden">
       {/* BG texture */}
       <div className="absolute inset-0 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse at bottom left, rgba(212,175,55,0.05) 0%, transparent 55%)' }} />
 
       <div className="max-w-[90rem] mx-auto px-0 md:px-12">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-24 px-6 md:px-0 relative z-20">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 md:mb-24 px-6 md:px-0 relative z-20">
           <div className="max-w-2xl">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
@@ -63,7 +63,7 @@ export default function ServiceBlueprint() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 leading-tight mb-6"
+              className="text-4xl md:text-6xl font-extrabold tracking-tight text-neutral-900 leading-tight mb-6"
             >
               Engineering{' '}
               <span className="shimmer-gold">The Magic.</span>
@@ -73,7 +73,7 @@ export default function ServiceBlueprint() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="text-lg text-gray-600 leading-relaxed"
+              className="text-base md:text-lg text-gray-600 leading-relaxed"
             >
               We don't guess. We engineer. Here is the exact end-to-end framework our squad uses to turn your baseline ambition into a market-dominating visual ecosystem.
             </motion.p>
@@ -95,7 +95,7 @@ export default function ServiceBlueprint() {
         </div>
 
         {/* Staggered Vertical Layout */}
-        <div className="relative max-w-4xl mx-auto flex flex-col items-center justify-center space-y-[-20px] md:space-y-[-30px] px-6">
+        <div className="relative max-w-4xl mx-auto flex flex-col items-center justify-center space-y-[-12px] md:space-y-[-30px] px-4 md:px-6">
           {SERVICES.map((service, i) => {
             const isRight = i % 2 !== 0; // Odd indices go right
             const isDark = i % 2 === 0;  // Even indices are dark
@@ -108,7 +108,7 @@ export default function ServiceBlueprint() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
                 style={{ zIndex: i + 1 }}
-                className={`relative w-full md:w-[85%] p-8 md:p-10 rounded-[2rem] shadow-xl ${
+                className={`relative w-full md:w-[85%] p-5 md:p-10 rounded-[2rem] shadow-xl ${
                   isRight ? 'self-end rotate-1' : 'self-start -rotate-1'
                 } ${
                   isDark 
@@ -118,7 +118,7 @@ export default function ServiceBlueprint() {
               >
                 {/* Floating Number Badge */}
                 <div 
-                  className={`absolute -top-5 md:-top-6 w-12 h-12 md:w-16 md:h-16 rounded-full flex items-center justify-center text-xl md:text-2xl font-black shadow-xl border-4 ${
+                  className={`absolute -top-4 md:-top-6 w-10 h-10 md:w-16 md:h-16 rounded-full flex items-center justify-center text-lg md:text-2xl font-black shadow-xl border-4 ${
                     isDark ? 'border-neutral-900' : 'border-white'
                   } ${
                     isRight ? '-right-2 md:-right-6' : '-left-2 md:-left-6'
@@ -132,15 +132,21 @@ export default function ServiceBlueprint() {
                 </div>
                 
                 {/* Content */}
-                <div className={`flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-8 ${isRight ? 'md:flex-row-reverse text-left md:text-right' : 'text-left'}`}>
-                  {/* Icon */}
-                  <div className={`shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center ${isDark ? 'bg-white/10' : 'bg-black/5'}`}>
-                    <service.icon className={`w-8 h-8 ${isDark ? 'text-[#D4AF37]' : 'text-neutral-900'}`} />
+                <div className={`flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-8 ${isRight ? 'md:flex-row-reverse text-left md:text-right' : 'text-left'}`}>
+                  
+                  {/* Mobile Top Row (Icon + Title) & Desktop Icon */}
+                  <div className={`flex flex-row items-center gap-4 md:gap-0 ${isRight ? 'md:flex-row-reverse' : ''}`}>
+                    <div className={`shrink-0 w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl flex items-center justify-center ${isDark ? 'bg-white/10' : 'bg-black/5'}`}>
+                      <service.icon className={`w-6 h-6 md:w-8 md:h-8 ${isDark ? 'text-[#D4AF37]' : 'text-neutral-900'}`} />
+                    </div>
+                    {/* Mobile Title */}
+                    <h3 className="text-lg font-extrabold md:hidden">{service.title}</h3>
                   </div>
                   
                   <div className="flex-1">
-                    <h3 className="text-2xl md:text-3xl font-extrabold mb-2">{service.title}</h3>
-                    <p className={`text-base md:text-lg font-medium leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
+                    {/* Desktop Title */}
+                    <h3 className="hidden md:block text-2xl md:text-3xl font-extrabold mb-2">{service.title}</h3>
+                    <p className={`text-sm md:text-lg font-medium leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-600'}`}>
                       {service.description}
                     </p>
                   </div>

@@ -58,7 +58,7 @@ export default function Navbar() {
             WebkitBackdropFilter: 'blur(24px) saturate(170%)',
           }}
         >
-          <Link href="/" className="relative z-10 flex items-center group">
+          <Link href="/" className="relative z-10 flex items-center group" onClick={() => setMobileOpen(false)}>
             <div className="relative h-10 w-44 sm:h-12 sm:w-52 transition-transform duration-300 group-hover:scale-[1.02]">
               <Image 
                 src="/brand magicz logo (2).png" 
@@ -121,6 +121,7 @@ export default function Navbar() {
           </div>
 
           <button
+            suppressHydrationWarning
             className="relative z-10 rounded-full p-2 text-white transition-colors duration-200 md:hidden"
             style={{
               background: 'rgba(255,255,255,0.08)',

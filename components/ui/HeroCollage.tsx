@@ -49,9 +49,8 @@ export default function HeroCollage() {
       <motion.div
         animate={{ y: [0, -7, 0] }}
         transition={{ duration: 5.0, repeat: Infinity, ease: 'easeInOut', delay: 1.2 }}
-        className="absolute z-30 rounded-full px-5 py-2.5 flex items-center gap-3"
+        className="absolute z-30 rounded-full px-4 md:px-5 py-2 md:py-2.5 flex items-center gap-2 md:gap-3 left-1/2 -translate-x-1/2 md:left-[38%] md:translate-x-0 bottom-[-5%] md:bottom-[-8%] w-max max-w-[90vw]"
         style={{
-          bottom: '-8%', left: '38%',
           background: 'rgba(255,255,255,0.93)',
           border: '1.5px solid rgba(212,175,55,0.3)',
           boxShadow: '0 8px 28px rgba(212,175,55,0.15)',
@@ -82,7 +81,7 @@ export default function HeroCollage() {
           Left col: 44% (stacked 2 cards)
           Right col: 56% (one tall card)
       ══════════════════════════════════════════ */}
-      <div className="flex gap-3 w-full" style={{ height: 'clamp(420px,56vw,580px)' }}>
+      <div className="flex gap-2 md:gap-3 w-full" style={{ height: 'clamp(360px,65vw,580px)' }}>
 
         {/* LEFT COLUMN */}
         <div className="flex flex-col gap-3 w-[44%] pt-6">

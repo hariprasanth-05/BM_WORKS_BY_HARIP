@@ -48,7 +48,7 @@ export default function Home() {
       ══════════════════════════════════════════ */}
       <section
         ref={heroRef}
-        className="relative w-full min-h-screen flex items-center pt-28 pb-20 overflow-hidden"
+        className="relative w-full min-h-[100svh] flex items-center pt-24 pb-12 md:pt-28 md:pb-20 overflow-hidden"
       >
         {/* ── Clean minimal background — pure CSS, zero DOM shapes ── */}
         <div
@@ -63,7 +63,7 @@ export default function Home() {
 
         <motion.div
           style={{ opacity: heroOpacity, y: heroY }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full grid lg:grid-cols-2 gap-8 lg:gap-6 items-center relative z-10"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full grid lg:grid-cols-2 gap-6 items-center relative z-10 mt-6 lg:mt-0"
         >
           {/* ── LEFT: Copy ── */}
           <div className="flex flex-col items-start text-left lg:pr-8">

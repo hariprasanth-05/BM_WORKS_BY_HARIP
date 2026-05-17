@@ -37,7 +37,7 @@ export default function FaqSection() {
 
   return (
     <section
-      className="py-32 relative overflow-hidden"
+      className="py-10 md:py-32 relative overflow-hidden"
       style={{ background: 'linear-gradient(180deg,#0c0a08 0%,#111008 100%)' }}
     >
       {/* Ambient orb */}
@@ -61,12 +61,12 @@ export default function FaqSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-16 text-center"
+          className="mb-8 md:mb-16 text-center"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.22em] mb-4" style={{ color: GOLD }}>
+          <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.22em] mb-3 md:mb-4" style={{ color: GOLD }}>
             Objection Handling
           </p>
-          <h2 className="text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          <h2 className="text-3xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
             The Logic Demands{' '}
             <span className="shimmer-gold">Clarity.</span>
           </h2>
@@ -91,11 +91,12 @@ export default function FaqSection() {
               }}
             >
               <button
+                suppressHydrationWarning
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full flex items-center justify-between gap-4 px-7 py-6 text-left"
+                className="w-full flex items-center justify-between gap-4 px-5 py-4 md:px-7 md:py-6 text-left"
               >
                 <span
-                  className="font-semibold text-base"
+                  className="font-semibold text-sm md:text-base pr-4"
                   style={{ color: openIndex === i ? '#fff' : 'rgba(255,255,255,0.7)' }}
                 >
                   {faq.q}
@@ -123,10 +124,10 @@ export default function FaqSection() {
                   >
                     {/* Gold top rule inside */}
                     <div
-                      className="mx-7 h-px mb-0"
+                      className="mx-5 md:mx-7 h-px mb-0"
                       style={{ background: 'rgba(212,175,55,0.15)' }}
                     />
-                    <p className="px-7 pt-5 pb-7 text-sm leading-relaxed"
+                    <p className="px-5 pt-4 pb-5 md:px-7 md:pt-5 md:pb-7 text-xs md:text-sm leading-relaxed"
                       style={{ color: 'rgba(255,255,255,0.55)' }}>
                       {faq.a}
                     </p>

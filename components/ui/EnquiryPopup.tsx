@@ -65,8 +65,9 @@ export default function EnquiryPopup({ isOpen, onClose }: { isOpen: boolean; onC
               <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#D4AF37]/10 blur-[80px]" />
               
               <button
+                type="button"
                 onClick={onClose}
-                className="absolute right-5 top-5 z-10 text-neutral-400 transition-colors hover:text-white"
+                className="absolute right-5 top-5 z-50 p-2 text-neutral-400 transition-colors hover:text-white cursor-pointer"
               >
                 <X size={20} />
               </button>
